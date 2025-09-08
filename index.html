@@ -1,156 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Online Tools - Calculator, Age Calculator, Unit Converter</title>
-  <meta name="description" content="Free online tools: simple calculator, scientific calculator, age calculator in years, weeks, days, and unit converter for length, weight, temperature.">
-  <meta name="keywords" content="online calculator, free scientific calculator, age calculator, unit converter, free tools">
-  <meta name="author" content="Your Name">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://username.github.io/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Tools - Calculator, Age & Unit Converter</title>
   <style>
-    body{font-family:Arial,Helvetica,sans-serif;background:#f5f6fa;margin:0;color:#111}
-    header{background:#2f9e44;color:#fff;padding:18px;text-align:center}
-    header h1{margin:0;font-size:22px}
-    .wrap{max-width:900px;margin:20px auto;padding:0 14px}
-    .nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
-    .tab{background:#fff;border-radius:6px;padding:10px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
-    .tab.active{background:#d3f9d8}
-    .card{background:#fff;padding:18px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,0.1);margin-bottom:18px}
-    input,select,button{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #ccc;font-size:15px}
-    button{background:#2f9e44;color:#fff;border:none;cursor:pointer}
-    .result{margin-top:10px;font-weight:bold}
-    .footer{text-align:center;font-size:13px;color:#666;margin-top:20px}
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+    h2 { color: #333; }
+    .tabs { margin-bottom: 20px; }
+    .tab-btn { padding: 10px 20px; margin-right: 5px; border: none; cursor: pointer; background: #ddd; }
+    .tab-btn.active { background: #4CAF50; color: white; }
+    .tab-content { display: none; padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, select, button { padding: 10px; margin: 5px 0; width: 100%; }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+    .result { margin-top: 10px; font-weight: bold; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Free Online Tools</h1>
-    <p>Calculator · Age Calculator · Unit Converter</p>
-  </header>
 
-  <div class="wrap">
-    <div class="nav">
-      <div class="tab active" data-tab="calculator">Calculator</div>
-      <div class="tab" data-tab="age">Age Calculator</div>
-      <div class="tab" data-tab="converter">Unit Converter</div>
-    </div>
+  <h1>Free Online Tools</h1>
 
-    <!-- Calculator -->
-    <div id="calculator" class="card">
-      <h2>Online Calculator</h2>
-      <select id="calcMode">
-        <option value="simple">Simple Calculator</option>
-        <option value="scientific">Scientific Calculator</option>
-      </select>
-      <input type="text" id="calcInput" placeholder="Enter expression">
-      <button onclick="doCalc()">Calculate</button>
-      <div id="calcResult" class="result"></div>
-    </div>
-
-    <!-- Age Calculator -->
-    <div id="age" class="card" style="display:none">
-      <h2>Age Calculator</h2>
-      <label for="dob">Enter your Date of Birth</label>
-      <input type="date" id="dob">
-      <button onclick="calcAge()">Calculate Age</button>
-      <div id="ageResult" class="result"></div>
-    </div>
-
-    <!-- Unit Converter -->
-    <div id="converter" class="card" style="display:none">
-      <h2>Unit Converter</h2>
-      <select id="convType" onchange="populateUnits()">
-        <option value="length">Length</option>
-        <option value="weight">Weight</option>
-        <option value="temp">Temperature</option>
-      </select>
-      <input type="number" id="valueInput" placeholder="Enter value">
-      <select id="fromUnit"></select>
-      <select id="toUnit"></select>
-      <button onclick="convertUnits()">Convert</button>
-      <div id="convResult" class="result"></div>
-    </div>
-
-    <div class="footer">
-      <p>Free tools website created for practice. Save as index.html and publish on GitHub Pages.</p>
-    </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('calc')">Calculator</button>
+    <button class="tab-btn" onclick="openTab('age')">Age Calculator</button>
+    <button class="tab-btn" onclick="openTab('unit')">Unit Converter</button>
   </div>
+
+  <!-- Calculator -->
+  <div id="calc" class="tab-content" style="display:block;">
+    <h2>Online Calculator</h2>
+    <select id="calcType">
+      <option value="simple">Simple Calculator</option>
+      <option value="scientific">Scientific Calculator</option>
+    </select>
+    <input type="text" id="calcInput" placeholder="Enter expression e.g. 2+2 or Math.sqrt(16)" />
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="calcResult"></div>
+  </div>
+
+  <!-- Age Calculator -->
+  <div id="age" class="tab-content">
+    <h2>Age Calculator</h2>
+    <label>Enter Date of Birth:</label>
+    <input type="date" id="dob" />
+    <button onclick="calculateAge()">Calculate Age</button>
+    <div class="result" id="ageResult"></div>
+  </div>
+
+  <!-- Unit Converter -->
+  <div id="unit" class="tab-content">
+    <h2>Unit Converter (Meters ↔ Kilometers)</h2>
+    <input type="number" id="unitInput" placeholder="Enter value" />
+    <select id="unitType">
+      <option value="m-to-km">Meters → Kilometers</option>
+      <option value="km-to-m">Kilometers → Meters</option>
+    </select>
+    <button onclick="convertUnit()">Convert</button>
+    <div class="result" id="unitResult"></div>
+  </div>
+
+  <p style="margin-top:30px; font-size:14px; color:gray;">
+    Free tools website created for practice. Save as index.html and publish on GitHub Pages.
+  </p>
 
   <script>
     // Tabs
-    document.querySelectorAll('.tab').forEach(tab=>{
-      tab.addEventListener('click',()=>{
-        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-        tab.classList.add('active');
-        document.querySelectorAll('.card').forEach(c=>c.style.display='none');
-        document.getElementById(tab.dataset.tab).style.display='block';
-      });
-    });
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(div => div.style.display = 'none');
+      document.getElementById(tabId).style.display = 'block';
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
 
     // Calculator
-    function doCalc(){
-      const input=document.getElementById('calcInput').value;
-      let result;
-      try{
-        result=Function('return '+input)();
-        document.getElementById('calcResult').textContent="Result: "+result;
-      }catch{
-        document.getElementById('calcResult').textContent="Invalid expression";
+    function calculate() {
+      let type = document.getElementById("calcType").value;
+      let expr = document.getElementById("calcInput").value;
+      let result = "";
+      try {
+        if (type === "simple") {
+          result = eval(expr); // basic operations like 2+2
+        } else {
+          result = eval(expr); // can use Math functions e.g. Math.sqrt(16)
+        }
+      } catch (e) {
+        result = "Error in expression";
       }
+      document.getElementById("calcResult").innerText = "Result: " + result;
     }
 
     // Age Calculator
-    function calcAge(){
-      const dob=document.getElementById('dob').value;
-      if(!dob){document.getElementById('ageResult').textContent='Please enter your birth date';return;}
-      const dobDate=new Date(dob);
-      const today=new Date();
-      const diff=today-dobDate;
-      const days=Math.floor(diff/(1000*60*60*24));
-      const years=Math.floor(days/365.25);
-      const weeks=Math.floor(days/7);
-      document.getElementById('ageResult').textContent=`You are ${years} years, or ${weeks} weeks, or ${days} days old.`;
-    }
-
-    // Converter
-    const units={
-      length:[['Meter','m'],['Kilometer','km'],['Centimeter','cm']],
-      weight:[['Kilogram','kg'],['Gram','g'],['Pound','lb']],
-      temp:[['Celsius','C'],['Fahrenheit','F'],['Kelvin','K']]
-    };
-    function populateUnits(){
-      const type=document.getElementById('convType').value;
-      const from=document.getElementById('fromUnit');
-      const to=document.getElementById('toUnit');
-      from.innerHTML='';to.innerHTML='';
-      units[type].forEach(u=>{
-        const opt=new Option(u[0],u[1]);
-        from.add(opt.cloneNode(true));
-        to.add(opt.cloneNode(true));
-      });
-    }
-    populateUnits();
-
-    function convertUnits(){
-      const type=document.getElementById('convType').value;
-      const v=parseFloat(document.getElementById('valueInput').value);
-      const from=document.getElementById('fromUnit').value;
-      const to=document.getElementById('toUnit').value;
-      let out;
-      if(type==='length'){
-        const toM={m:1,km:1000,cm:0.01};
-        out=v*toM[from]/toM[to];
-      }else if(type==='weight'){
-        const toKg={kg:1,g:0.001,lb:0.4536};
-        out=v*toKg[from]/toKg[to];
-      }else if(type==='temp'){
-        let c;
-        if(from==='C')c=v;else if(from==='F')c=(v-32)*5/9;else if(from==='K')c=v-273.15;
-        if(to==='C')out=c;else if(to==='F')out=(c*9/5)+32;else if(to==='K')out=c+273.15;
+    function calculateAge() {
+      let dob = new Date(document.getElementById("dob").value);
+      if (!dob.getTime()) {
+        document.getElementById("ageResult").innerText = "Please enter a valid date.";
+        return;
       }
-      document.getElementById('convResult').textContent=`${v} ${from} = ${out} ${to}`;
+      let diff = Date.now() - dob.getTime();
+      let ageDate = new Date(diff);
+      let years = ageDate.getUTCFullYear() - 1970;
+      let months = ageDate.getUTCMonth();
+      let days = ageDate.getUTCDate() - 1;
+      document.getElementById("ageResult").innerText =
+        `You are ${years} years, ${months} months, and ${days} days old.`;
+    }
+
+    // Unit Converter
+    function convertUnit() {
+      let val = parseFloat(document.getElementById("unitInput").value);
+      let type = document.getElementById("unitType").value;
+      let result = "";
+      if (isNaN(val)) {
+        result = "Please enter a valid number.";
+      } else {
+        if (type === "m-to-km") {
+          result = (val / 1000) + " km";
+        } else {
+          result = (val * 1000) + " m";
+        }
+      }
+      document.getElementById("unitResult").innerText = "Result: " + result;
     }
   </script>
 </body>
