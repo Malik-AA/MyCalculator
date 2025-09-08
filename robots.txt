@@ -1,0 +1,3 @@
+User-agent: Malik-AA*
+Allow: /
+Sitemap: https://username.github.io/sitemap.xml
