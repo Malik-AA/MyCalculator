@@ -1,4 +1,4 @@
-User-agent: Malik-AA*
+User-agent: malik-aa*
 Allow: /
 
-Sitemap: https://YOUR-USERNAME.github.io/MyCalculator/sitemap.xml
+Sitemap: https://malik-aa.github.io/MyCalculator/sitemap.xml
